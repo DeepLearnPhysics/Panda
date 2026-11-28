@@ -157,3 +157,16 @@ class Point(Dict):
         )
         self["sparse_shape"] = sparse_shape
         self["sparse_conv_feat"] = sparse_conv_feat
+
+    def upcast(self, levels=None):
+        """Replay the pooling chain, concatenating each stage's features onto its parent's, for ``levels`` steps or,
+        by default, to the input points. Consumes the chain it walks."""
+        point, steps = self, 0
+        while "pooling_parent" in point.keys() and (levels is None or steps < levels):
+            parent = point.pop("pooling_parent")
+            inverse = point.pop("pooling_inverse")
+            parent.feat = torch.cat([parent.feat, point.feat[inverse]], dim=-1)
+            point, steps = parent, steps + 1
+        if levels is not None and steps < levels:
+            raise ValueError(f"upcast of {levels} levels, but the pooling chain has {steps}")
+        return point

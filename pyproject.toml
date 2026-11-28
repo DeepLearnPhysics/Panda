@@ -7,7 +7,7 @@ name = "panda"
 version = "1.0.0"
 description = "Reusable sensor-level representations for LArTPC point clouds"
 readme = "README.md"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.10.12,<3.11"  # pimm's lower bound
 license = { file = "LICENSE" }
 authors = [
     { name = "Samuel Young", email = "youngsam@stanford.edu" },
@@ -17,14 +17,16 @@ dependencies = [
     "h5py",
     "huggingface-hub",
     "numpy<=1.26.4",
+    "particle-imaging-models>=0.6.1",  # pimm: attention kernels, dataset readers and transforms for Panda V2
+    "safetensors",
     "scipy",
     "spconv-cu126",
     "torch>=2.5",
+    "torch-scatter>=2.1.2",  # pimm's dependency, listed so uv takes the prebuilt wheel below; panda never imports it
 ]
 
 [project.optional-dependencies]
 flash = [
-    "torch @ https://download-r2.pytorch.org/whl/cu126/torch-2.10.0%2Bcu126-cp310-cp310-manylinux_2_28_x86_64.whl",
     "flash-attn @ https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.9.0/flash_attn-2.8.3%2Bcu126torch2.10-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
 ]
 
@@ -51,6 +53,8 @@ allow-direct-references = true
 [tool.uv]
 required-version = ">=0.11.1"
 exclude-newer = "7 days"
+exclude-newer-package = { particle-imaging-models = false, exex-ml = false }  # released this week
+constraint-dependencies = ["torch==2.10.*"]  # the torch the prebuilt torch-scatter wheels target
 default-groups = ["demo"]
 concurrent-builds = 1
 cache-keys = [
@@ -59,6 +63,28 @@ cache-keys = [
 environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torch-scatter = { index = "pyg-torch-2.10-cu126" }
+
+[tool.uv.extra-build-dependencies]
+torch-scatter = [{ requirement = "torch", match-runtime = true }, "setuptools>=64"]
+
+[[tool.uv.dependency-metadata]]  # torch-scatter's sdist doesn't declare torch
+name = "torch-scatter"
+requires-dist = ["torch>=2.4"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pyg-torch-2.10-cu126"
+url = "https://data.pyg.org/whl/torch-2.10.0+cu126.html"
+format = "flat"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

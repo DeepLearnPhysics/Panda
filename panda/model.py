@@ -22,8 +22,16 @@ def load(
     repo_id: str = "deeplearnphysics/panda",
     custom_config: dict | None = None,
     custom_cls: nn.Module | None = None,
+    **v2_kwargs,
 ):
-    """Load a model checkpoint from HuggingFace or a local path."""
+    """Load a model checkpoint from HuggingFace or a local path. Panda V2 models (``panda-v2.*``) go to
+    ``panda.v2.load``, which also takes ``revision`` and ``attention``."""
+    if name.split("/")[-1].startswith("panda-v2"):
+        from .v2.hub import load as load_v2
+
+        return load_v2(name, download_root=download_root, **v2_kwargs)
+    if v2_kwargs:
+        raise TypeError(f"{sorted(v2_kwargs)} apply only to Panda V2 models")
     if name in MODELS:
         logger.info(f"Loading checkpoint from HuggingFace: {name} ...")
         ckpt_path = hf_hub_download(
