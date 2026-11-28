@@ -17,7 +17,7 @@ dependencies = [
     "h5py",
     "huggingface-hub",
     "numpy<=1.26.4",
-    "particle-imaging-models>=0.6.1",  # pimm: attention kernels, dataset readers and transforms for Panda V2
+    "particle-imaging-models>=0.6.2",  # pimm: attention kernels, dataset readers and transforms for Panda V2
     "safetensors",
     "scipy",
     "spconv-cu126",

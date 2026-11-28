@@ -1622,7 +1622,7 @@ requires-dist = [
     { name = "h5py" },
     { name = "huggingface-hub" },
     { name = "numpy", specifier = "<=1.26.4" },
-    { name = "particle-imaging-models", specifier = ">=0.6.1" },
+    { name = "particle-imaging-models", specifier = ">=0.6.2" },
     { name = "safetensors" },
     { name = "scipy" },
     { name = "spconv-cu126" },
@@ -1696,7 +1696,7 @@ wheels = [
 
 [[package]]
 name = "particle-imaging-models"
-version = "0.6.1"
+version = "0.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "addict" },
@@ -1722,9 +1722,9 @@ dependencies = [
     { name = "wandb" },
     { name = "yapf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/65/ae/346c662af46b08f6d63bbd78e5e577b93ce19326fdbfc5dfaed0e6cd00f7/particle_imaging_models-0.6.1.tar.gz", hash = "sha256:f5daa893bdcd086bbb5847a828ee27b523f640b712f7efefa393b6f14ec8b7d5", size = 1224819, upload-time = "2026-11-28T05:58:22.621Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/4b/d5fe99086bee7034cd2758ae9ff3d23f7d5165f0cfd54c92efded8e613be/particle_imaging_models-0.6.2.tar.gz", hash = "sha256:6897d1d49362b0c9866afc8db787c5c3a8b8b573b3807574d8d7ef2a379e8e80", size = 1240443, upload-time = "2026-11-28T08:06:38.387Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/41/8d/0bdf3ee02273e78f81988a215133b2c36534883acd0c5a9358f774b4e2ad/particle_imaging_models-0.6.1-py3-none-any.whl", hash = "sha256:c830456aaa9f1a9cd573e147db42ab9368472e564d94aef1f102296fecae196b", size = 634734, upload-time = "2026-11-28T05:58:21.058Z" },
+    { url = "https://files.pythonhosted.org/packages/37/20/526de01c04b8aaeb954e06b761ee8ba883d5e6e747114c7fccadc3729d0e/particle_imaging_models-0.6.2-py3-none-any.whl", hash = "sha256:0380925ace34ddd552be85c0df76407946a0fcda2d28ee447943323eaf3e4fab", size = 645943, upload-time = "2026-11-28T08:06:36.716Z" },
 ]
 
 [[package]]

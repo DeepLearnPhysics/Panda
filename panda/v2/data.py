@@ -11,11 +11,10 @@ import os
 import tarfile
 
 from huggingface_hub import snapshot_download
-from pimm.datasets import NEXTH5Dataset, PILArNetH5Dataset, WANDRingSitesDataset
+from pimm.datasets import NEXTH5Dataset, PILArNetH5Dataset, TPCpp10MDataset as _TPCpp10M, WANDRingSitesDataset
 from pimm.datasets.transform import Compose
 
 from ..hf import download_pilarnet
-from .tpcpp import TPCpp10MDataset as _TPCpp10M
 
 CACHE = os.path.expanduser("~/.cache/panda/data")
 
@@ -136,16 +135,17 @@ class WANDSKLikeDataset(WANDRingSitesDataset):
 
 
 class TPCpp10MDataset(_TPCpp10M):
-    """TPCpp-10M events of the sPHENIX TPC from the original release (``panda.v2.tpcpp``). ``split`` is ``"train"``,
-    ``"validation"``, ``"test"`` or ``"unlabeled"``; the paper scores ``validation`` and ``test`` events with at most
-    3,200 points, the default for those splits."""
+    """TPCpp-10M events of the sPHENIX TPC from the original release, with the paper's selection: events with at
+    most 3,200 points in ``validation`` and ``test``. ``split`` is ``"train"``, ``"validation"``, ``"test"`` or
+    ``"unlabeled"``; ``unlabeled`` needs pimm's one-time preprocessing
+    (``python -m pimm.datasets.preprocessing.tpcpp10m <data_root>``)."""
 
-    def __init__(self, split="test", data_root=None, transform=None, max_points="paper"):
+    def __init__(self, split="test", data_root=None, transform=None, **kwargs):
         folder = "unlabeled" if split == "unlabeled" else f"labeled/{split}"
         data_root = data_root or download("tpcpp-10m", [f"{folder}/*"])
-        if max_points == "paper":
-            max_points = 3200 if split in ("validation", "test") else None
-        super().__init__(data_root, split, transform=transform, max_points=max_points)
+        selection = dict(min_points=0, max_points=3200 if split in ("validation", "test") else None)
+        super().__init__(data_root=data_root, split=split, **{**selection, **kwargs})
+        self.transform = transform or (lambda event: event)
 
 
 NEXT_SOURCES = [dict(name="Bi", label=0, pattern="Bi_part_*"), dict(name="0nubb", label=1, pattern="0nubb_part_*")]
