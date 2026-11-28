@@ -24,6 +24,7 @@ from . import data
 from . import transform
 from . import utils
 from . import registry
+from . import v2
 
 __all__ = [
     "load",
@@ -32,6 +33,7 @@ __all__ = [
     "structure",
     "transform",
     "registry",
+    "v2",
     "utils",
     "data",
     "PILArNetHFInterface",
