@@ -242,7 +242,7 @@ Please also cite the datasets you use; their citations are on each dataset's car
 
 This repository is based on the Sonata paper's inference repository, which can be found [here](https://github.com/facebookresearch/sonata). Parts of this code, of which were taken from the original repository, are licensed under the [Apache 2.0 license](LICENSE).
 
-This work is supported by the U.S. Department of Energy, Office of Science, and Office of High Energy Physics under Contract No. DE-AC02-76SF00515.
+This work is supported by the U.S. Department of Energy, Office of Science, and Office of High Energy Physics under Contract No. DE-AC02-76SF00515 as a part of the Genesis Mission National Science and Technology Challenges and the U.S.-Japan Science and Technology Cooperation Program under the award DE-SCL0000225.
 
 ## Contact
 
